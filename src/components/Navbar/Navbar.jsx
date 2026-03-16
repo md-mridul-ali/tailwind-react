@@ -36,14 +36,16 @@ const Navbar = () => {
     const links =  navigationData.map(route => <Link key={route.id} route={route}></Link>)
 
     return (
-        <nav className='flex justify-between mx-8'>
+        <nav className='flex justify-between mx-8 mt-4'>
             <span className='flex' onClick={() => setOpen(!open)}>
                 {
                     open ?
                         <X className='md:hidden'></X> :
                         <Menu className='md:hidden'></Menu>
                 }
-                <ul className='md:hidden'>
+                <ul className={`md:hidden absolute duration-1000 rounded-xl
+                    ${open ? 'top-12' : '-top-40'}
+                    bg-blue-500`}>
                     {links}
                 </ul>
 
